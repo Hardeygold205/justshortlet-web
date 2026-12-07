@@ -1,0 +1,56 @@
+/** Single source of truth for every backend path used by the guest/host app (no admin routes). */
+export const E = {
+  auth: {
+    register: "/auth/register",
+    login: "/auth/login",
+    social: "/auth/social-login",
+    logout: "/auth/logout",
+    forgot: "/auth/forgot-password",
+    reset: "/auth/reset-password",
+    phoneOtpRequest: "/auth/phone-otp/request",
+    phoneOtpVerify: "/auth/phone-otp/verify",
+    emailOtpRequest: "/auth/email-otp/request",
+    emailOtpVerify: "/auth/email-otp/verify",
+  },
+  users: {
+    me: "/users/me",
+    media: (t: "avatar" | "banner") => `/users/me/profile/${t}`,
+    upgradeToHost: "/users/me/upgrade-to-host",
+    verifyEmailRequest: "/users/me/verify-email/request",
+    verifyEmail: "/users/me/verify-email/verify",
+    verifyPhoneRequest: "/users/me/verify-phone/request",
+    verifyPhone: "/users/me/verify-phone/verify",
+    password: "/users/me/update-password",
+  },
+  properties: {
+    list: "/properties",
+    one: (id: string) => `/properties/${id}`,
+    calendar: (id: string) => `/properties/${id}/calendar`,
+    mine: "/properties/mine",
+    mineList: "/properties/mine/list",
+    mineOne: (id: string) => `/properties/mine/${id}`,
+    submit: (id: string) => `/properties/mine/${id}/submit`,
+    blocks: (id: string) => `/properties/mine/${id}/block-dates`,
+    block: (id: string, b: string) => `/properties/mine/${id}/block-dates/${b}`,
+    images: (id: string) => `/properties/mine/${id}/images`,
+    image: (id: string, i: string) => `/properties/mine/${id}/images/${i}`,
+    cover: (id: string, i: string) =>
+      `/properties/mine/${id}/images/${i}/cover`,
+  },
+  amenities: { list: "/amenities" },
+  bookings: {
+    root: "/bookings",
+    one: (id: string) => `/bookings/${id}`,
+    cancel: (id: string) => `/bookings/${id}/cancel`,
+  },
+  hostBookings: {
+    root: "/host/bookings",
+    confirm: (id: string) => `/host/bookings/${id}/confirm`,
+    reject: (id: string) => `/host/bookings/${id}/reject`,
+  },
+  uploads: {
+    single: (c: string) => `/uploads/single/${c}`,
+    multiple: (c: string) => `/uploads/multiple/${c}`,
+    remove: "/uploads",
+  },
+} as const;
