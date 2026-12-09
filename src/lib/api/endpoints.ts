@@ -1,4 +1,3 @@
-/** Single source of truth for every backend path used by the guest/host app (no admin routes). */
 export const E = {
   auth: {
     register: "/auth/register",

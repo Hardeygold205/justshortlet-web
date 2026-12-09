@@ -21,6 +21,29 @@ export const metadata: Metadata = {
   },
   description:
     "Book verified, fully-furnished shortlet apartments in Abuja with transparent pricing.",
+
+  openGraph: {
+    title: "Justshortlet",
+    description:
+      "Book verified, fully-furnished shortlet apartments in Abuja with transparent pricing.",
+
+    url: "https://justshortlet.com",
+
+    siteName: "Justshortlet Appartment",
+
+    locale: "en_US",
+
+    type: "website",
+
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Justshortlet",
+      },
+    ],
+  },
 };
 
 export default async function RootLayout({

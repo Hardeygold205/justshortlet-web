@@ -12,7 +12,6 @@ import { usersApi } from "@/lib/api/services";
 import { LOGOUT_EVENT, tokens } from "@/lib/auth/session";
 import { ApiError } from "@/lib/api/client";
 
-/** Loads /users/me once and keeps the store in sync; resolves "loading" -> authenticated | guest. */
 function SessionBootstrap() {
   const setUser = useAuthStore((s) => s.setUser);
   const setGuest = useAuthStore((s) => s.setGuest);

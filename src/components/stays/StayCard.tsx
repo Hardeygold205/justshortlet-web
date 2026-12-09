@@ -13,7 +13,7 @@ export const toStay = (p: Property): Stay => ({
 export function StayCard({ s }: { s: Stay }) {
   const body = (
     <article className="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sand to-stone-300">
+      <div className="relative aspect-4/3 overflow-hidden bg-linear-to-br from-sand to-stone-300">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {s.image && <img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
         {s.tag && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold">{s.tag}</span>}

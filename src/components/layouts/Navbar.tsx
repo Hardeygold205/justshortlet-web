@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   CalendarCheck,
   ChevronDown,
@@ -16,6 +16,7 @@ import { AUTH_PATHS, ROUTES } from "@/constants/routes";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { SearchBar } from "@/components/stays/SearchBar";
 import { cn, fullName } from "@/lib/utils";
 import { Logo } from "../ui/Logo";
 
@@ -72,7 +73,7 @@ function UserMenu() {
       </button>
       {open && (
         <div
-          className="absolute right-0 mt-2 w-56 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/5"
+          className="absolute right-0 mt-5 w-56 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/5"
           onClick={() => setOpen(false)}>
           <Link className={item} href={ROUTES.profile}>
             <UserIcon size={16} />
@@ -112,15 +113,41 @@ function UserMenu() {
   );
 }
 
+function NavbarSearchPill() {
+  const sp = useSearchParams();
+  return (
+    <SearchBar
+      compact
+      initialCity={sp.get("city") ?? ""}
+      initialCheckIn={sp.get("checkIn") ?? ""}
+      initialCheckOut={sp.get("checkOut") ?? ""}
+      initialGuests={Number(sp.get("guests") || 2)}
+    />
+  );
+}
+
 export default function Navbar() {
   const { status } = useAuth();
   const path = usePathname();
   const [mobile, setMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
   const isAuthPage = AUTH_PATHS.some((route) => path.startsWith(route));
+  const isHomePage = path === ROUTES.home;
+  const isStaysIndex = path === ROUTES.stays;
 
   useEffect(() => {
     setMobile(false);
   }, [path]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 240);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobile) return;
@@ -133,43 +160,53 @@ export default function Navbar() {
 
   if (isAuthPage) return null;
 
+  const showCompactSearch = !isStaysIndex && (!isHomePage || scrolled);
+
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-60 border-b transition-colors duration-300",
+          "sticky top-0 z-60 border-b transition-all duration-300",
           mobile
             ? "border-transparent bg-transparent"
-            : "border-black/5 bg-cream/85 backdrop-blur",
+            : "border-black/5 bg-cream/90 backdrop-blur",
         )}>
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4">
           <Logo src="/logo-blue.png" />
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium text-black/65 transition-colors hover:text-ink",
-                  path === l.href && "font-semibold text-ink",
-                )}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+          {showCompactSearch ? (
+            <div className="hidden flex-1 justify-center md:flex">
+              <Suspense fallback={null}>
+                <NavbarSearchPill />
+              </Suspense>
+            </div>
+          ) : (
+            <nav className="hidden items-center gap-1 md:flex">
+              {NAV_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={cn(
+                    "rounded-lg px-3.5 py-2 text-sm font-medium text-black/65 transition-colors hover:text-ink",
+                    path === l.href && "font-semibold text-ink",
+                  )}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {status === "loading" ? (
               <Skeleton className="h-9 w-28 rounded-full" />
             ) : status === "authenticated" ? (
               <UserMenu />
             ) : (
               <div className="hidden items-center gap-2 sm:flex">
-                <Button href={ROUTES.signin} variant="ghost" size="sm">
+                <Button href={ROUTES.signin} variant="ghost" size="md">
                   Sign in
                 </Button>
-                <Button href={ROUTES.signup} variant="dark" size="sm">
+                <Button href={ROUTES.signup} variant="dark" size="md">
                   Sign up
                 </Button>
               </div>
@@ -188,7 +225,6 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-width, full-height mobile menu sliding from left to right */}
       <div
         id="mobile-nav-drawer"
         aria-hidden={!mobile}
