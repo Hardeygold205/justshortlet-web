@@ -92,7 +92,6 @@ export default function StayDetail({
   const [ci, co] = [watch("checkIn"), watch("checkOut")];
   const isDummyOnly = !remoteProperty && Boolean(dummyMatch);
 
-  // Live backend calendar check when dates are chosen on a real property
   const calendarQuery = useQuery({
     queryKey: ["stay-calendar", id, ci, co],
     queryFn: () => propertiesApi.calendar(id, { from: ci, to: co }),
@@ -147,7 +146,6 @@ export default function StayDetail({
   const book = useMutation({
     mutationFn: async (v: V) => {
       if (isDummyOnly) {
-        // Preview confirmation flow when testing with dummy listings before backend seeding
         await new Promise((r) => setTimeout(r, 500));
         return { id: `preview-${Date.now()}`, status: "CONFIRMED" as const };
       }
@@ -197,7 +195,6 @@ export default function StayDetail({
 
   return (
     <Container className="py-10">
-      {/* GALLERY GRID */}
       <div className="relative mb-8 grid gap-2 overflow-hidden rounded-3xl md:h-105 md:grid-cols-[2fr_1fr] md:grid-rows-2">
         {[0, 1, 2].map((i) => (
           <button
@@ -250,6 +247,7 @@ export default function StayDetail({
               className="max-h-[78vh] max-w-[90vw] rounded-2xl object-contain"
             />
             {imgs.length > 1 && (
+              
               <>
                 <button
                   type="button"
@@ -278,7 +276,6 @@ export default function StayDetail({
       )}
 
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-        {/* LEFT COLUMN: DETAILS */}
         <div className="space-y-8">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -368,7 +365,6 @@ export default function StayDetail({
           )}
         </div>
 
-        {/* RIGHT COLUMN: AVAILABILITY & RESERVATION WIDGET */}
         <Card className="h-fit lg:sticky lg:top-24">
           <div className="flex items-baseline justify-between">
             <p>
@@ -413,7 +409,6 @@ export default function StayDetail({
               />
             </div>
 
-            {/* LIVE AVAILABILITY STATUS */}
             {availability.checked && (
               <div
                 className={`flex items-start gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-medium ${

@@ -80,7 +80,14 @@ export const propertiesApi = {
   calendar: (id: string, q: { from?: string; to?: string }) =>
     api.get<unknown>(E.properties.calendar(id), q, false),
   amenities: () => api.get<Amenity[]>(E.amenities.list, undefined, false),
-  mine: () => api.get<Property[]>(E.properties.mineList),
+  mine: async (): Promise<Property[]> => {
+    const res = await api.get<Property[] | Paged<"properties", Property>>(
+      E.properties.mineList,
+    );
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.properties)) return res.properties;
+    return [];
+  },
   mineOne: (id: string) => api.get<Property>(E.properties.mineOne(id)),
   create: (b: Record<string, unknown>) =>
     api.post<Property>(E.properties.mine, b),
@@ -128,17 +135,19 @@ export const bookingsApi = {
 };
 
 export const uploadsApi = {
-  single: (category: string, file: File) => {
+  single: (category: string, file: File, folder = "general") => {
     const f = new FormData();
     f.append("file", file);
+    f.append("folder", folder);
     return api.upload<{ id: string; url: string }>(
       E.uploads.single(category),
       f,
     );
   },
-  multiple: (category: string, files: File[]) => {
+  multiple: (category: string, files: File[], folder = "general") => {
     const f = new FormData();
     files.forEach((x) => f.append("files", x));
+    f.append("folder", folder);
     return api.upload<{ id: string; url: string }[]>(
       E.uploads.multiple(category),
       f,

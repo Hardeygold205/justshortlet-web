@@ -39,7 +39,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-20 bg-ink text-white/70">
-      <div className="media-container-page pt-10 md:pt-14">
+      <div className="container-phone md:media-container-page pt-10 md:pt-14">
         <Container>
           <Link
             href="/contact"

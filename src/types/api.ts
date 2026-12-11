@@ -72,6 +72,8 @@ export interface Property {
   instantBooking: boolean;
   houseRules: string[];
   cancellationPolicy: string;
+  latitude?: string | number | null;
+  longitude?: string | number | null;
   images: PropertyImage[];
   amenities: { amenity: Amenity }[];
   host: {

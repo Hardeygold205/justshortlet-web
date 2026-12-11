@@ -1,8 +1,7 @@
 import { LOGOUT_EVENT, tokens } from "@/lib/auth/session";
 
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001/api";
-
+export const API_URL = process.env.NEXT_PUBLIC_API_URL;
+export const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY;
 export class ApiError extends Error {
   constructor(
     message: string,

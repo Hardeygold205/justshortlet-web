@@ -15,6 +15,8 @@ const sans = Plus_Jakarta_Sans({
 const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://justshortlet.com"),
+
   title: {
     default: `${SITE.name} · ${SITE.tagline}`,
     template: `%s · ${SITE.name}`,
@@ -26,15 +28,10 @@ export const metadata: Metadata = {
     title: "Justshortlet",
     description:
       "Book verified, fully-furnished shortlet apartments in Abuja with transparent pricing.",
-
     url: "https://justshortlet.com",
-
-    siteName: "Justshortlet Appartment",
-
+    siteName: "Justshortlet",
     locale: "en_US",
-
     type: "website",
-
     images: [
       {
         url: "/og-image.png",

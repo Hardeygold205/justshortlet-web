@@ -1,7 +1,6 @@
-// src/lib/stays-data.ts
 import type { Amenity, Property } from "@/types/api";
 import { AREAS } from "@/constants/site";
-
+import { generateDummyProperties } from "./dummy-stays";
 export interface GuestSelection {
   adults: number;
   children: number;
@@ -29,16 +28,76 @@ export interface PropertyWithGeo extends Property {
 }
 
 export const ALL_AMENITIES: Amenity[] = [
-  { id: "am-1", name: "24/7 Power", slug: "24-7-power" },
-  { id: "am-2", name: "High-speed Wi-Fi", slug: "wifi" },
-  { id: "am-3", name: "Swimming Pool", slug: "pool" },
-  { id: "am-4", name: "Gym", slug: "gym" },
-  { id: "am-5", name: "Free Parking", slug: "parking" },
-  { id: "am-6", name: "Air Conditioning", slug: "ac" },
-  { id: "am-7", name: "Security / CCTV", slug: "security" },
-  { id: "am-8", name: "Equipped Kitchen", slug: "kitchen" },
-  { id: "am-9", name: "Washer", slug: "washer" },
-  { id: "am-10", name: "Smart TV", slug: "smart-tv" },
+  {
+    id: "am-wifi",
+    name: "WiFi",
+    slug: "wifi",
+    category: "Basic",
+    icon: "wifi",
+  },
+  {
+    id: "am-tv",
+    name: "Smart TV",
+    slug: "smart-tv",
+    category: "Entertainment",
+    icon: "tv",
+  },
+  {
+    id: "am-ps5",
+    name: "PlayStation 5",
+    slug: "ps5",
+    category: "Entertainment",
+    icon: "gamepad",
+  },
+  {
+    id: "am-netflix",
+    name: "Netflix",
+    slug: "netflix",
+    category: "Entertainment",
+    icon: "film",
+  },
+  {
+    id: "am-ac",
+    name: "Air Conditioning",
+    slug: "ac",
+    category: "Basic",
+    icon: "wind",
+  },
+  {
+    id: "am-kitchen",
+    name: "Kitchen",
+    slug: "kitchen",
+    category: "Kitchen",
+    icon: "utensils",
+  },
+  {
+    id: "am-generator",
+    name: "Generator/Backup Power",
+    slug: "generator",
+    category: "Safety",
+    icon: "zap",
+  },
+  {
+    id: "am-pool",
+    name: "Pool",
+    slug: "pool",
+    category: "Outdoor",
+    icon: "waves",
+  },
+  {
+    id: "am-parking",
+    name: "Parking",
+    slug: "parking",
+    category: "Basic",
+    icon: "car",
+  },
+  {
+    id: "am-washer",
+    name: "Washing Machine",
+    slug: "washer",
+    category: "Kitchen",
+    icon: "shirt",
+  },
 ];
 
 export const AREA_SUGGESTIONS = AREAS.map((area, idx) => ({
@@ -51,11 +110,7 @@ export const AREA_SUGGESTIONS = AREAS.map((area, idx) => ({
 const uImg = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
-/**
- * Rich dummy properties matching `Property`.
- * Replace or supersede automatically when real properties are returned from `propertiesApi`.
- */
-export const DUMMY_PROPERTIES: PropertyWithGeo[] = [
+const HAND_DUMMY: PropertyWithGeo[] = [
   {
     id: "d1",
     title: "Skyline 2-Bed Penthouse",
@@ -336,28 +391,38 @@ export const DUMMY_PROPERTIES: PropertyWithGeo[] = [
   },
 ];
 
+export const DUMMY_PROPERTIES: PropertyWithGeo[] = [
+  ...HAND_DUMMY,
+  ...generateDummyProperties(HAND_DUMMY, ALL_AMENITIES),
+];
+
 export function resolveProperties(
   realProperties?: Property[],
 ): PropertyWithGeo[] {
   if (realProperties && realProperties.length > 0) {
-    const realIds = new Set(realProperties.map((r) => r.id));
-    const mappedReal: PropertyWithGeo[] = realProperties.map((p, i) => {
+    return realProperties.map((p, i) => {
       const areaMatch = AREA_SUGGESTIONS.find(
         (a) => a.name.toLowerCase() === (p.city ?? "").toLowerCase(),
       );
+      const lat =
+        p.latitude != null && !Number.isNaN(Number(p.latitude))
+          ? Number(p.latitude)
+          : areaMatch
+            ? areaMatch.lat + ((i % 3) - 1) * 0.004
+            : 9.0579 + i * 0.005;
+      const lng =
+        p.longitude != null && !Number.isNaN(Number(p.longitude))
+          ? Number(p.longitude)
+          : areaMatch
+            ? areaMatch.lng + ((i % 2) - 0.5) * 0.004
+            : 7.4951 + i * 0.005;
+
       return {
         ...p,
-        lat: areaMatch
-          ? areaMatch.lat + ((i % 3) - 1) * 0.004
-          : 9.0579 + i * 0.005,
-        lng: areaMatch
-          ? areaMatch.lng + ((i % 2) - 0.5) * 0.004
-          : 7.4951 + i * 0.005,
+        lat,
+        lng,
       };
     });
-    // Keep only dummy properties whose ID is not overridden by a real property
-    const remainingDummy = DUMMY_PROPERTIES.filter((d) => !realIds.has(d.id));
-    return [...mappedReal, ...remainingDummy];
   }
   return DUMMY_PROPERTIES;
 }

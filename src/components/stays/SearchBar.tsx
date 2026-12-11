@@ -10,7 +10,6 @@ import {
   Minus,
   Plus,
   Search,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -21,7 +20,6 @@ import { cn } from "@/lib/utils";
 type ActivePanel = "where" | "when" | "who" | null;
 
 export interface SearchBarProps {
-  compact?: boolean;
   initialCity?: string;
   initialCheckIn?: string;
   initialCheckOut?: string;
@@ -48,7 +46,6 @@ function fmtISO(y: number, m: number, d: number) {
 }
 
 export function SearchBar({
-  compact = false,
   initialCity = "",
   initialCheckIn = "",
   initialCheckOut = "",
@@ -58,9 +55,6 @@ export function SearchBar({
 }: SearchBarProps) {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
-
-  const [expandedInCompact, setExpandedInCompact] = useState(false);
-  const isCompactPill = compact && !expandedInCompact;
 
   const [activePanel, setActivePanel] = useState<ActivePanel>(null);
   const [city, setCity] = useState(initialCity);
@@ -87,7 +81,6 @@ export function SearchBar({
     const onDocClick = (e: MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setActivePanel(null);
-        setExpandedInCompact(false);
       }
     };
     document.addEventListener("mousedown", onDocClick);
@@ -189,7 +182,6 @@ export function SearchBar({
     if (guests.infants > 0) q.set("infants", String(guests.infants));
 
     setActivePanel(null);
-    setExpandedInCompact(false);
 
     if (onSearch) {
       onSearch(q);
@@ -198,41 +190,8 @@ export function SearchBar({
     }
   };
 
-  if (isCompactPill) {
-    return (
-      <div ref={rootRef} className={cn("relative", className)}>
-        <button
-          type="button"
-          onClick={() => {
-            setExpandedInCompact(true);
-            setActivePanel("where");
-          }}
-          className="flex items-center divide-x divide-black/10 rounded-full border border-black/10 bg-white px-2 py-1.5 text-left text-xs shadow-sm transition hover:shadow-md">
-          <span className="truncate px-3 font-semibold text-ink">
-            {city || "Anywhere"}
-          </span>
-          <span className="hidden truncate px-3 font-medium text-black/65 sm:inline">
-            {whenSummary}
-          </span>
-          <span className="flex items-center gap-2 pl-3 pr-1 font-medium text-black/65">
-            <span className="truncate">{whoSummary}</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white">
-              <Search size={13} />
-            </span>
-          </span>
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div
-      ref={rootRef}
-      className={cn(
-        "relative z-40 w-full",
-        compact && "fixed left-1/2 top-22 w-[min(94vw,860px)] -translate-x-1/2",
-        className,
-      )}>
+    <div ref={rootRef} className={cn("relative z-40 w-full", className)}>
       <form
         onSubmit={submitSearch}
         className="grid items-center gap-1 rounded-3xl border border-black/10 bg-white p-2 text-ink shadow-2xl md:grid-cols-[1.35fr_1.3fr_1.15fr_auto]">
@@ -326,7 +285,7 @@ export function SearchBar({
 
       {/* WHERE DROPDOWN */}
       {activePanel === "where" && (
-        <div className="mt-2 w-full rounded-3xl border border-black/10 bg-white p-4 text-ink shadow-2xl md:w-96">
+        <div className="mt-2 w-full rounded-3xl border border-black/10 bg-white p-4 text-ink shadow-2xl md:w-96 md:absolute md:left-0 md:top-full md:z-50">
           <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wide text-black/45">
             Suggested areas in Abuja
           </p>
@@ -358,7 +317,7 @@ export function SearchBar({
 
       {/* WHEN DROPDOWN (DATES + FLEXIBLE) */}
       {activePanel === "when" && (
-        <div className="mt-2 w-full rounded-3xl border border-black/10 bg-white p-5 text-ink shadow-2xl md:w-110">
+        <div className="mt-2 w-full rounded-3xl border border-black/10 bg-white p-5 text-ink shadow-2xl md:w-110 md:absolute md:left-[26%] md:top-full md:z-50">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div className="inline-flex rounded-full bg-sand p-1 text-xs font-semibold">
               <button
@@ -534,7 +493,7 @@ export function SearchBar({
 
       {/* WHO DROPDOWN (ADULTS, CHILDREN, INFANTS) */}
       {activePanel === "who" && (
-        <div className="mt-2 ml-auto w-full rounded-3xl border border-black/10 bg-white p-5 text-ink shadow-2xl md:w-96">
+        <div className="mt-2 ml-auto w-full rounded-3xl border border-black/10 bg-white p-5 text-ink shadow-2xl md:w-96 md:absolute md:right-0 md:top-full md:z-50">
           {(
             [
               {

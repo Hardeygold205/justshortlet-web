@@ -1,7 +1,5 @@
 import { ROUTES } from "./routes";
 
-export type FooterLink = { label: string; href: string; hideForHost?: boolean };
-
 export const SITE = {
   name: "JustShortlet",
   tagline: "Verified shortlets in Abuja",
@@ -15,6 +13,8 @@ export const NAV_LINKS = [
   { label: "About", href: ROUTES.about },
   { label: "FAQ", href: ROUTES.faq },
 ];
+
+export type FooterLink = { label: string; href: string; hideForHost?: boolean };
 
 export const FOOTER_LINKS: { title: string; links: FooterLink[] }[] = [
   {
@@ -41,22 +41,6 @@ export const FOOTER_LINKS: { title: string; links: FooterLink[] }[] = [
       { label: "FAQ", href: ROUTES.faq },
     ],
   },
-];
-
-export const AREAS = [
-  "Maitama",
-  "Wuse 2",
-  "Asokoro",
-  "Jabi",
-  "Gwarinpa",
-  "Central Area",
-];
-
-export const STATS = [
-  { value: "500+", label: "Verified apartments" },
-  { value: "12k+", label: "Happy guests" },
-  { value: "4.8", label: "Average rating" },
-  { value: "24/7", label: "Guest support" },
 ];
 
 export const FEATURES = [
@@ -127,3 +111,99 @@ export const FAQS: FaqItem[] = [
     a: "Create an account, switch to Host mode, and submit your apartment details along with photos and preferred pricing. Our onboarding team reviews your submission, schedules a quick verification visit, and helps you go live to verified guests.",
   },
 ];
+
+export type AreaZone =
+  | "Phase 1"
+  | "Phase 2"
+  | "Phase 3"
+  | "Suburb"
+  | "Satellite town";
+
+export interface Area {
+  name: string;
+  zone: AreaZone;
+  lat: number;
+  lng: number;
+  popular?: boolean;
+  aliases?: string[];
+}
+
+export const ABUJA_AREAS: Area[] = [
+  // Phase 1 – city centre
+  {
+    name: "Central Area",
+    zone: "Phase 1",
+    lat: 9.0579,
+    lng: 7.489,
+    popular: true,
+    aliases: ["CBD", "Central Business District"],
+  },
+  {
+    name: "Garki",
+    zone: "Phase 1",
+    lat: 9.038,
+    lng: 7.489,
+    popular: true,
+    aliases: ["Garki 2", "Area 1", "Area 11"],
+  },
+  {
+    name: "Wuse",
+    zone: "Phase 1",
+    lat: 9.065,
+    lng: 7.472,
+    aliases: ["Wuse Zone"],
+  },
+  { name: "Wuse 2", zone: "Phase 1", lat: 9.0765, lng: 7.476, popular: true },
+  { name: "Maitama", zone: "Phase 1", lat: 9.083, lng: 7.495, popular: true },
+  { name: "Asokoro", zone: "Phase 1", lat: 9.04, lng: 7.525, popular: true },
+
+  // Phase 2
+  {
+    name: "Jabi",
+    zone: "Phase 2",
+    lat: 9.07,
+    lng: 7.424,
+    popular: true,
+    aliases: ["Jabi Lake"],
+  },
+  { name: "Utako", zone: "Phase 2", lat: 9.067, lng: 7.44 },
+  { name: "Wuye", zone: "Phase 2", lat: 9.062, lng: 7.444 },
+  { name: "Mabushi", zone: "Phase 2", lat: 9.078, lng: 7.454 },
+  { name: "Jahi", zone: "Phase 2", lat: 9.099, lng: 7.443 },
+  { name: "Kado", zone: "Phase 2", lat: 9.099, lng: 7.433 },
+  {
+    name: "Katampe",
+    zone: "Phase 2",
+    lat: 9.115,
+    lng: 7.468,
+    aliases: ["Katampe Extension"],
+  },
+  { name: "Life Camp", zone: "Phase 2", lat: 9.097, lng: 7.4 },
+
+  // Phase 3
+  { name: "Guzape", zone: "Phase 3", lat: 9.023, lng: 7.512 },
+  { name: "Gudu", zone: "Phase 3", lat: 9.017, lng: 7.47 },
+  { name: "Apo", zone: "Phase 3", lat: 9.0, lng: 7.495 },
+  { name: "Lokogoma", zone: "Phase 3", lat: 8.975, lng: 7.45 },
+
+  // Suburbs
+  { name: "Gwarinpa", zone: "Suburb", lat: 9.11, lng: 7.405, popular: true },
+  { name: "Dawaki", zone: "Suburb", lat: 9.098, lng: 7.365 },
+  { name: "Kubwa", zone: "Suburb", lat: 9.15, lng: 7.34 },
+  {
+    name: "Lugbe",
+    zone: "Suburb",
+    lat: 8.965,
+    lng: 7.39,
+    aliases: ["Airport Road"],
+  },
+
+  // Satellite towns
+  { name: "Nyanya", zone: "Satellite town", lat: 9.04, lng: 7.574 },
+  { name: "Karu", zone: "Satellite town", lat: 9.0, lng: 7.59 },
+  { name: "Bwari", zone: "Satellite town", lat: 9.278, lng: 7.379 },
+  { name: "Kuje", zone: "Satellite town", lat: 8.88, lng: 7.233 },
+  { name: "Gwagwalada", zone: "Satellite town", lat: 8.942, lng: 7.083 },
+];
+
+export const AREAS = ABUJA_AREAS.map((a) => a.name);

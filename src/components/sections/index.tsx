@@ -1,60 +1,20 @@
 "use client";
-import Link from "next/link";
+
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import * as Icons from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import {
-  Container,
   Eyebrow,
   Heading,
   Section,
   Text,
 } from "@/components/ui/Typography";
 import { Plus, Minus } from "lucide-react";
-import { StayCard, toStay } from "@/components/stays/StayCard";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { propertiesApi } from "@/lib/api/services";
-import { FAQS, FEATURES, STATS, STEPS } from "@/constants/site";
-import { DUMMY_STAYS } from "@/constants/dummy";
+import { FAQS, FEATURES, STEPS } from "@/constants/site";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-
-export function FeaturedStays() {
-  const q = useQuery({
-    queryKey: ["stays", "featured"],
-    queryFn: () => propertiesApi.list({ limit: 6 }),
-  });
-  const real = q.data?.properties.map(toStay) ?? [];
-  const stays = real.length ? real : DUMMY_STAYS;
-  return (
-    <Section id="stays">
-      <div className="mb-10 flex items-end justify-between">
-        <div>
-          <Eyebrow>Featured</Eyebrow>
-          <Heading>Stays guests love</Heading>
-          <Text className="mt-2">
-            Handpicked apartments across Abuja’s best neighbourhoods.
-          </Text>
-        </div>
-        <Link
-          href={ROUTES.stays}
-          className="hidden text-sm font-semibold text-brand hover:underline sm:block">
-          View all →
-        </Link>
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {q.isLoading
-          ? Array.from({ length: 3 }, (_, i) => (
-              <Skeleton key={i} className="h-80 rounded-3xl" />
-            ))
-          : stays.map((s) => <StayCard key={s.id} s={s} />)}
-      </div>
-    </Section>
-  );
-}
 
 export function Features() {
   return (

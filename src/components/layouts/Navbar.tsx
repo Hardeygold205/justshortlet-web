@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   CalendarCheck,
   ChevronDown,
   Home,
   LogOut,
+  Search,
   User as UserIcon,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,6 +18,8 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { SearchBar } from "@/components/stays/SearchBar";
+import { useScrolled } from "@/hooks/useScrolled";
+import { useSearchUi } from "@/stores/search-ui.store";
 import { cn, fullName } from "@/lib/utils";
 import { Logo } from "../ui/Logo";
 
@@ -113,15 +116,61 @@ function UserMenu() {
   );
 }
 
-function NavbarSearchPill() {
+const shortDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+
+function NavSearchPill({ onClick }: { onClick: () => void }) {
+  const sp = useSearchParams();
+  const where = sp.get("city") || "Anywhere";
+  const ci = sp.get("checkIn");
+  const co = sp.get("checkOut");
+  const when =
+    ci && co
+      ? `${shortDate(ci)} – ${shortDate(co)}`
+      : ci
+        ? `From ${shortDate(ci)}`
+        : sp.get("flexible")
+          ? "Flexible"
+          : "Any week";
+  const g = Number(sp.get("guests") || 0);
+  const who = g ? `${g} guest${g === 1 ? "" : "s"}` : "Add guests";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Open search"
+      className="flex max-w-full items-center rounded-full border border-black/10 bg-white py-1.5 pl-2 pr-1.5 text-sm shadow-sm transition hover:shadow-md">
+      <span className="max-w-36 truncate px-3 font-semibold">{where}</span>
+      <span className="hidden h-5 w-px bg-black/10 sm:block" />
+      <span className="hidden px-3 font-medium text-black/70 sm:block">
+        {when}
+      </span>
+      <span className="hidden h-5 w-px bg-black/10 md:block" />
+      <span className="hidden px-3 text-black/55 md:block">{who}</span>
+      <span className="ml-1 flex size-8 items-center justify-center rounded-full bg-brand text-white">
+        <Search size={15} />
+      </span>
+    </button>
+  );
+}
+
+function NavSearchPanel({
+  onSearch,
+}: {
+  onSearch: (q: URLSearchParams) => void;
+}) {
   const sp = useSearchParams();
   return (
     <SearchBar
-      compact
+      key={sp.toString()}
       initialCity={sp.get("city") ?? ""}
       initialCheckIn={sp.get("checkIn") ?? ""}
       initialCheckOut={sp.get("checkOut") ?? ""}
       initialGuests={Number(sp.get("guests") || 2)}
+      onSearch={onSearch}
     />
   );
 }
@@ -129,59 +178,78 @@ function NavbarSearchPill() {
 export default function Navbar() {
   const { status } = useAuth();
   const path = usePathname();
+  const router = useRouter();
   const [mobile, setMobile] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolled(300);
+  const open = useSearchUi((s) => s.open);
+  const setOpen = useSearchUi((s) => s.setOpen);
 
   const isAuthPage = AUTH_PATHS.some((route) => path.startsWith(route));
-  const isHomePage = path === ROUTES.home;
-  const isStaysIndex = path === ROUTES.stays;
+  const isHome = path === ROUTES.home;
 
   useEffect(() => {
     setMobile(false);
-  }, [path]);
+    setOpen(false);
+  }, [path, setOpen]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 240);
-    };
-    onScroll();
+    if (!open) return;
+    const y0 = window.scrollY;
+    const onScroll = () => Math.abs(window.scrollY - y0) > 80 && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, setOpen]);
 
   useEffect(() => {
     if (!mobile) return;
-    const prevOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
   }, [mobile]);
 
   if (isAuthPage) return null;
 
-  const showCompactSearch = !isStaysIndex && (!isHomePage || scrolled);
+  const showLinks = open || (isHome && !scrolled);
+  const layer =
+    "absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out";
 
   return (
     <>
+      <div
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={cn(
+          "fixed inset-0 z-55 bg-black/30 transition-opacity duration-300",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+      />
+
       <header
         className={cn(
-          "sticky top-0 z-60 border-b transition-all duration-300",
+          "sticky top-0 z-60 border-b transition-colors duration-300",
           mobile
             ? "border-transparent bg-transparent"
-            : "border-black/5 bg-cream/90 backdrop-blur",
+            : "border-black/5 bg-cream/95 backdrop-blur",
         )}>
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4">
           <Logo src="/logo-blue.png" />
 
-          {showCompactSearch ? (
-            <div className="hidden flex-1 justify-center md:flex">
-              <Suspense fallback={null}>
-                <NavbarSearchPill />
-              </Suspense>
-            </div>
-          ) : (
-            <nav className="hidden items-center gap-1 md:flex">
+          <div className="relative h-12 min-w-0 flex-1">
+            <nav
+              className={cn(
+                layer,
+                "hidden gap-1 md:flex",
+                showLinks
+                  ? "translate-y-0 opacity-100"
+                  : "pointer-events-none -translate-y-2 opacity-0",
+              )}>
               {NAV_LINKS.map((l) => (
                 <Link
                   key={l.href}
@@ -194,7 +262,18 @@ export default function Navbar() {
                 </Link>
               ))}
             </nav>
-          )}
+            <div
+              className={cn(
+                layer,
+                showLinks
+                  ? "pointer-events-none scale-90 opacity-0"
+                  : "scale-100 opacity-100",
+              )}>
+              <Suspense fallback={null}>
+                <NavSearchPill onClick={() => setOpen(true)} />
+              </Suspense>
+            </div>
+          </div>
 
           <div className="flex items-center">
             {status === "loading" ? (
@@ -221,6 +300,27 @@ export default function Navbar() {
               className="flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-sand md:hidden">
               <HamburgerIcon open={mobile} />
             </button>
+          </div>
+        </div>
+
+        <div
+          inert={!open}
+          aria-hidden={!open}
+          className={cn(
+            "absolute inset-x-0 top-full bg-cream/95 backdrop-blur transition-[clip-path,opacity] duration-300 ease-out",
+            open
+              ? "opacity-100 [clip-path:inset(0_0_-720px_0)]"
+              : "pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)]",
+          )}>
+          <div className="mx-auto max-w-6xl px-4 pb-6 pt-1 max-md:max-h-[calc(100dvh-6rem)] max-md:overflow-y-auto">
+            <Suspense fallback={null}>
+              <NavSearchPanel
+                onSearch={(q) => {
+                  setOpen(false);
+                  router.push(`${ROUTES.stays}?${q.toString()}`);
+                }}
+              />
+            </Suspense>
           </div>
         </div>
       </header>
