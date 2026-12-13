@@ -2,11 +2,6 @@ import { ABUJA_AREAS } from "@/constants/site";
 import type { Amenity } from "@/types/api";
 import type { PropertyWithGeo } from "@/constants/stays-data";
 
-/**
- * Fills in demo listings so EVERY area in ABUJA_AREAS has at least one stay on the map,
- * and the popular areas have enough for a full home-page row.
- * Real properties replace these automatically (resolveProperties) once they exist.
- */
 const PHOTOS = [
   "photo-1522708323590-d24dbb6b0267",
   "photo-1502672260266-1c1ef2d93688",
