@@ -2,19 +2,16 @@
 
 import { useState } from "react";
 import * as Icons from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import {
-  Eyebrow,
-  Heading,
-  Section,
-  Text,
-} from "@/components/ui/Typography";
+import { Eyebrow, Heading, Section, Text } from "@/components/ui/Typography";
 import { Plus, Minus } from "lucide-react";
-import { FAQS, FEATURES, STEPS } from "@/constants/site";
+import { FAQS, FEATURES, HOST_STEPS, STEPS } from "@/constants/site";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export function Features() {
   return (
@@ -50,6 +47,28 @@ export function HowItWorks() {
       </div>
       <div className="grid gap-8 md:grid-cols-3">
         {STEPS.map((s, i) => (
+          <div key={s.title} className="text-center">
+            <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-ink font-display text-xl text-white">
+              {i + 1}
+            </span>
+            <Heading as="h3">{s.title}</Heading>
+            <Text className="mt-2 text-sm">{s.text}</Text>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function HostHowItWorks() {
+  return (
+    <Section>
+      <div className="mb-12 text-center">
+        <Eyebrow>Simple</Eyebrow>
+        <Heading>How it works</Heading>
+      </div>
+      <div className="grid space-y-10 gap-8 md:grid-cols-3">
+        {HOST_STEPS.map((s, i) => (
           <div key={s.title} className="text-center">
             <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-ink font-display text-xl text-white">
               {i + 1}

@@ -92,6 +92,10 @@ export default function StayDetail({
   const [ci, co] = [watch("checkIn"), watch("checkOut")];
   const isDummyOnly = !remoteProperty && Boolean(dummyMatch);
 
+  const targetStayId = p?.id ?? id;
+  const needsSignIn = !isAuthed && !isDummyOnly;
+  const signInHref = `${ROUTES.signin}?next=${encodeURIComponent(ROUTES.stay(targetStayId))}`;
+
   const calendarQuery = useQuery({
     queryKey: ["stay-calendar", id, ci, co],
     queryFn: () => propertiesApi.calendar(id, { from: ci, to: co }),
@@ -247,7 +251,6 @@ export default function StayDetail({
               className="max-h-[78vh] max-w-[90vw] rounded-2xl object-contain"
             />
             {imgs.length > 1 && (
-              
               <>
                 <button
                   type="button"
@@ -474,13 +477,18 @@ export default function StayDetail({
 
             <Button
               full
+              href={needsSignIn ? signInHref : undefined}
               loading={book.isPending}
-              disabled={availability.checked && !availability.available}>
-              {isAuthed || isDummyOnly
-                ? p.instantBooking
+              disabled={
+                needsSignIn
+                  ? false
+                  : availability.checked && !availability.available
+              }>
+              {needsSignIn
+                ? "Sign in to reserve"
+                : p.instantBooking
                   ? "Reserve now"
-                  : "Request to reserve"
-                : "Sign in to reserve"}
+                  : "Request to reserve"}
             </Button>
           </form>
         </Card>

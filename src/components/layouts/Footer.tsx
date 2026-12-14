@@ -24,7 +24,12 @@ export default function Footer() {
   const router = useRouter();
   const [pressed, setPressed] = useState(false);
 
-  const visible = (l: FooterLink) => !(l.hideForHost && (isHost || isLoading));
+  const isLinkVisible = (l: FooterLink) => {
+    if (l.hideForHost && (isHost || isLoading)) return false;
+    if (l.hideForGuest && (!isHost || isLoading)) return false;
+    return true;
+  };
+
   const isAuthPage = AUTH_PATHS.some((route) => pathname.startsWith(route));
 
   const handleClick = (e: React.MouseEvent) => {
@@ -86,7 +91,7 @@ export default function Footer() {
             <div key={g.title}>
               <p className="mb-4 text-sm font-bold text-white">{g.title}</p>
               <ul className="space-y-2.5 text-sm">
-                {g.links.filter(visible).map((l) => (
+                {g.links.filter(isLinkVisible).map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}

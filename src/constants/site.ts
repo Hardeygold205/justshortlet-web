@@ -4,7 +4,7 @@ export const SITE = {
   name: "JustShortlet",
   tagline: "Verified shortlets in Abuja",
   email: "hello@justshortlet.com",
-  phone: "+234 800 000 0000",
+  phone: "+234 813 855 3465",
 };
 
 export const NAV_LINKS = [
@@ -14,7 +14,12 @@ export const NAV_LINKS = [
   { label: "FAQ", href: ROUTES.faq },
 ];
 
-export type FooterLink = { label: string; href: string; hideForHost?: boolean };
+export type FooterLink = {
+  label: string;
+  href: string;
+  hideForHost?: boolean;
+  hideForGuest?: boolean;
+};
 
 export const FOOTER_LINKS: { title: string; links: FooterLink[] }[] = [
   {
@@ -29,8 +34,8 @@ export const FOOTER_LINKS: { title: string; links: FooterLink[] }[] = [
     title: "Hosting",
     links: [
       { label: "Become a host", href: ROUTES.becomeHost, hideForHost: true },
-      { label: "My listings", href: ROUTES.hostListings },
-      { label: "Host bookings", href: ROUTES.hostBookings },
+      { label: "My listings", href: ROUTES.hostListings, hideForGuest: true },
+      { label: "Host bookings", href: ROUTES.hostBookings, hideForGuest: true },
     ],
   },
   {
@@ -72,6 +77,20 @@ export const STEPS = [
   { title: "Stay", text: "Check in to a verified, fully-furnished apartment." },
 ];
 
+export const HOST_STEPS = [
+  {
+    title: "Upgrade to host",
+    text: "Click the host button to activate your host account and unlock listing tools.",
+  },
+  {
+    title: "List your property",
+    text: "Add Abuja neighborhood details, nightly rates, amenities, and high-res photos.",
+  },
+  {
+    title: "Submit & host",
+    text: "Submit for review, get published, and manage bookings and guest check-ins.",
+  },
+];
 interface FaqItem {
   q: string;
   a: string;
@@ -129,7 +148,6 @@ export interface Area {
 }
 
 export const ABUJA_AREAS: Area[] = [
-  // Phase 1 – city centre
   {
     name: "Central Area",
     zone: "Phase 1",
