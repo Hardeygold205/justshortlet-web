@@ -66,6 +66,18 @@ export const bookingSchema = z
     { path: ["checkOut"], message: "Check-out must be after check-in" },
   );
 
+export const contactSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(80),
+  email,
+  message: z
+    .string()
+    .trim()
+    .min(10, "Message must be at least 10 characters")
+    .max(2000, "Message is too long"),
+  website: z.string().optional(), // honeypot
+});
+
+export type ContactInput = z.infer<typeof contactSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;

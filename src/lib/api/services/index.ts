@@ -155,3 +155,8 @@ export const uploadsApi = {
   },
   remove: (id: string) => api.delete<null>(E.uploads.remove, { id }),
 };
+
+export const contactApi = {
+  send: (b: { name: string; email: string; message: string; website?: string }) =>
+    api.post<null>(E.contact.send, b, false),
+};

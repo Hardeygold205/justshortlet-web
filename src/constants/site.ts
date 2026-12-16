@@ -3,7 +3,7 @@ import { ROUTES } from "./routes";
 export const SITE = {
   name: "JustShortlet",
   tagline: "Verified shortlets in Abuja",
-  email: "hello@justshortlet.com",
+  email: "contact@justshortlet.com",
   phone: "+234 813 855 3465",
 };
 

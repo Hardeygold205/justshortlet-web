@@ -37,6 +37,7 @@ export const E = {
       `/properties/mine/${id}/images/${i}/cover`,
   },
   amenities: { list: "/amenities" },
+  contact: { send: "/contact" },
   bookings: {
     root: "/bookings",
     one: (id: string) => `/bookings/${id}`,
