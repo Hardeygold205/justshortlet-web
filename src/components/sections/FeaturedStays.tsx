@@ -54,7 +54,7 @@ export function FeaturedStays() {
       .slice(0, MAX_AREA_ROWS);
     const rest = groups
       .filter(([c]) => !big.some(([b]) => b === c))
-      .map(([, l]) => l[0]);
+      .flatMap(([, l]) => l);
 
     const out: Row[] = big.map(([city, items], i) => ({
       key: city,

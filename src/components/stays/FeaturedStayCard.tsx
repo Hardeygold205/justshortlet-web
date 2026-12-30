@@ -29,22 +29,14 @@ const HEADLINE_PREFIXES = [
 export function toFeaturedCards(
   properties: PropertyWithGeo[],
 ): FeaturedLocationCardItem[] {
-  const seenAreas = new Set<string>();
-  const cards: FeaturedLocationCardItem[] = [];
-
-  for (const prop of properties) {
+  return properties.map((prop, idx) => {
     const area = prop.city?.trim() || "Abuja";
-    const key = area.toLowerCase();
-    if (seenAreas.has(key)) continue;
-    seenAreas.add(key);
-
-    const idx = cards.length;
     const prefix = HEADLINE_PREFIXES[idx % HEADLINE_PREFIXES.length];
     const cover =
       prop.images.find((i) => i.isCover)?.upload?.url ??
       prop.images[0]?.upload?.url;
 
-    cards.push({
+    return {
       id: prop.id,
       area,
       headline: `${prefix} ${area}`,
@@ -52,10 +44,8 @@ export function toFeaturedCards(
       price: Number(prop.pricePerNight),
       rating: prop.rating,
       badge: prop.tag,
-    });
-  }
-
-  return cards;
+    };
+  });
 }
 
 export function FeaturedStayCard({ item }: { item: FeaturedLocationCardItem }) {
