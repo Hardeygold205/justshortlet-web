@@ -23,7 +23,7 @@ export default function BecomeHostPage() {
         startSession({
           accessToken: r.accessToken,
           refreshToken: r.refreshToken,
-        }); // role is in the JWT: swap tokens
+        });
       }
       qc.invalidateQueries({ queryKey: ["me"] });
       toast.success("You’re now a host!");
@@ -70,7 +70,6 @@ export default function BecomeHostPage() {
           )}
         </div>
       </Container>
-      <Features />
     </>
   );
 }

@@ -114,3 +114,17 @@ export interface PropertyQuery {
   checkIn?: string;
   checkOut?: string;
 }
+
+export interface AppNotification {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  readAt: string | null;
+  createdAt: string;
+  data: {
+    target?: "bookings" | "host-bookings" | "listings" | "profile";
+    bookingId?: string;
+    propertyId?: string;
+  } | null;
+}

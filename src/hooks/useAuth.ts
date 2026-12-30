@@ -6,6 +6,7 @@ import { authApi } from "@/lib/api/services";
 import { tokens } from "@/lib/auth/session";
 import { useAuthStore } from "@/stores/auth.store";
 import type { AuthResult, User } from "@/types/api";
+import { disableWebPush } from "@/lib/push";
 
 export function useAuth() {
   const status = useAuthStore((s) => s.status);
@@ -27,6 +28,7 @@ export function useAuth() {
   };
 
   const logout = async () => {
+    await disableWebPush().catch(() => {});
     try {
       if (tokens.access()) await authApi.logout();
     } catch {}

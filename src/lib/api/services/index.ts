@@ -8,6 +8,7 @@ import type {
   Property,
   PropertyQuery,
   User,
+  AppNotification,
 } from "@/types/api";
 
 export const authApi = {
@@ -157,6 +158,32 @@ export const uploadsApi = {
 };
 
 export const contactApi = {
-  send: (b: { name: string; email: string; message: string; website?: string }) =>
-    api.post<null>(E.contact.send, b, false),
+  send: (b: {
+    name: string;
+    email: string;
+    message: string;
+    website?: string;
+  }) => api.post<null>(E.contact.send, b, false),
+};
+
+export const notificationsApi = {
+  list: (q: { page?: number; limit?: number; unread?: boolean } = {}) =>
+    api.get<Paged<"notifications", AppNotification> & { unread: number }>(
+      E.notifications.list,
+      q,
+    ),
+  unreadCount: () => api.get<{ unread: number }>(E.notifications.unreadCount),
+  markRead: (id: string) =>
+    api.patch<{ unread: number }>(E.notifications.read(id)),
+  markAllRead: () => api.post<{ unread: number }>(E.notifications.readAll),
+  pushConfig: () =>
+    api.get<{ vapidPublicKey: string | null }>(E.notifications.pushConfig),
+  registerDevice: (b: {
+    kind: "EXPO" | "WEB";
+    token: string;
+    keys?: { p256dh: string; auth: string };
+    platform?: "ios" | "android" | "web";
+  }) => api.post<null>(E.notifications.devices, b),
+  removeDevice: (token: string) =>
+    api.delete<null>(E.notifications.devices, { token }),
 };

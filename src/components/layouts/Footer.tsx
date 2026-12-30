@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -23,6 +23,44 @@ export default function Footer() {
   const pathname = usePathname();
   const router = useRouter();
   const [pressed, setPressed] = useState(false);
+  const timeoutRef = useRef<number | null>(null);
+  const navigatingRef = useRef(false);
+
+  const resetPressState = () => {
+    navigatingRef.current = false;
+    setPressed(false);
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    resetPressState();
+  }, [pathname]);
+
+  useEffect(() => {
+    const handlePageHide = () => resetPressState();
+    window.addEventListener("pagehide", handlePageHide);
+
+    return () => {
+      window.removeEventListener("pagehide", handlePageHide);
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    setPressed(true);
+  };
+
+  const handlePointerEnd = () => {
+    if (!navigatingRef.current) {
+      setPressed(false);
+    }
+  };
 
   const isLinkVisible = (l: FooterLink) => {
     if (l.hideForHost && (isHost || isLoading)) return false;
@@ -48,6 +86,11 @@ export default function Footer() {
         <Container>
           <Link
             href="/contact"
+            data-pressed={pressed ? "true" : "false"}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+            onPointerLeave={handlePointerEnd}
             onClick={handleClick}
             className="group relative flex items-center justify-between overflow-hidden rounded-xl border-b border-white/10 py-5 transition-all duration-300 hover:px-1 sm:py-6 md:py-8 md:hover:px-8">
             <span

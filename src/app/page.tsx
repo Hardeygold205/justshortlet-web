@@ -7,10 +7,10 @@ export default function Home() {
     <>
       <Hero />
       <FeaturedStays />
-      <Features />
+      {/* <Features />
       <HowItWorks />
       <HostCta />
-      <Faq />
+      <Faq /> */}
     </>
   );
 }

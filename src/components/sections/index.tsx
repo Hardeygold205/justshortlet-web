@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import * as Icons from "lucide-react";
-import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow, Heading, Section, Text } from "@/components/ui/Typography";
@@ -11,7 +10,6 @@ import { FAQS, FEATURES, HOST_STEPS, STEPS } from "@/constants/site";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 export function Features() {
   return (

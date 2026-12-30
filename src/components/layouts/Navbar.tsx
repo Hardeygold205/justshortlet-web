@@ -22,6 +22,7 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { useSearchUi } from "@/stores/search-ui.store";
 import { cn, fullName } from "@/lib/utils";
 import { Logo } from "../ui/Logo";
+import { NotificationBell } from "./NotificationBell";
 
 function HamburgerIcon({ open }: { open: boolean }) {
   return (
@@ -64,7 +65,7 @@ function UserMenu() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 rounded-full border border-black/10 bg-white py-1 pl-1 pr-3 hover:shadow-sm">
+        className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white p-1 sm:gap-2 sm:pl-1 sm:pr-3 hover:shadow-sm">
         <Avatar
           src={user?.profile?.thumbnailUrl ?? user?.profile?.avatarUrl}
           name={name}
@@ -233,19 +234,20 @@ export default function Navbar() {
 
       <header
         className={cn(
-          "sticky top-0 z-60 border-b transition-colors duration-300",
+          "sticky top-0 z-70 border-b transition-colors duration-300",
           mobile
             ? "border-transparent bg-transparent"
             : "border-black/5 bg-cream/95 backdrop-blur",
         )}>
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4">
-          <Logo src="/logo-blue.png" />
-
-          <div className="relative h-12 min-w-0 flex-1">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
+          <div className="shrink-0">
+            <Logo src="/logo-blue.png" />
+          </div>
+          <div className="relative hidden h-12 min-w-0 flex-1 md:block">
             <nav
               className={cn(
                 layer,
-                "hidden gap-1 md:flex",
+                "gap-1",
                 showLinks
                   ? "translate-y-0 opacity-100"
                   : "pointer-events-none -translate-y-2 opacity-0",
@@ -275,11 +277,14 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {status === "loading" ? (
-              <Skeleton className="h-9 w-28 rounded-full" />
+              <Skeleton className="h-9 w-20 rounded-full sm:w-28" />
             ) : status === "authenticated" ? (
-              <UserMenu />
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <UserMenu />
+                <NotificationBell />
+              </div>
             ) : (
               <div className="hidden items-center gap-2 sm:flex">
                 <Button href={ROUTES.signin} variant="ghost" size="md">
@@ -290,14 +295,13 @@ export default function Navbar() {
                 </Button>
               </div>
             )}
-
             <button
               type="button"
               onClick={() => setMobile((prev) => !prev)}
               aria-expanded={mobile}
               aria-controls="mobile-nav-drawer"
               aria-label={mobile ? "Close menu" : "Open menu"}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-sand md:hidden">
+              className="flex size-10 shrink-0 items-center justify-center rounded-lg text-ink transition-colors hover:bg-sand md:hidden">
               <HamburgerIcon open={mobile} />
             </button>
           </div>
@@ -329,7 +333,7 @@ export default function Navbar() {
         id="mobile-nav-drawer"
         aria-hidden={!mobile}
         className={cn(
-          "fixed inset-0 z-50 flex h-dvh w-screen flex-col justify-between bg-cream px-6 pb-8 pt-24 transition-transform duration-300 ease-out md:hidden",
+          "fixed inset-0 z-60 flex h-dvh flex-col justify-between bg-cream px-6 pb-8 pt-24 transition-transform duration-300 ease-out md:hidden",
           mobile
             ? "pointer-events-auto translate-x-0"
             : "pointer-events-none -translate-x-full",

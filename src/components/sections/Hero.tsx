@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function Hero() {
   const scrolled = useScrolled(300);
   return (
-    <section className="relative isolate">
+    <section className="relative isolate z-10">
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <img src={DUMMY_HERO} alt="" className="h-full w-full object-cover" />
       </div>

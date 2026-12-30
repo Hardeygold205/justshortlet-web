@@ -53,4 +53,13 @@ export const E = {
     multiple: (c: string) => `/uploads/multiple/${c}`,
     remove: "/uploads",
   },
+  notifications: {
+    list: "/notifications",
+    unreadCount: "/notifications/unread-count",
+    stream: "/notifications/stream",
+    pushConfig: "/notifications/push-config",
+    readAll: "/notifications/read-all",
+    read: (id: string) => `/notifications/${id}/read`,
+    devices: "/notifications/devices",
+  },
 } as const;
