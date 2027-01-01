@@ -160,3 +160,20 @@ html {
   font-family: inherit;
   background: #e9e5dd;
 }
+
+.letter-trace {
+  stroke-dasharray: 80 220;
+  animation: letter-trace 4s linear infinite;
+}
+
+@keyframes letter-trace {
+  to {
+    stroke-dashoffset: -300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-trace {
+    animation: none;
+  }
+}

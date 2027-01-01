@@ -103,8 +103,11 @@ export default function SignUpPage() {
             Create account
           </Button>
         </form>
-        <div className="mt-6 space-y-5">
+        <div className="mt-6 space-y-5 max-w-100 mx-auto">
           <SocialButtons onDone={() => router.replace(ROUTES.home)} />
+          <Button href={ROUTES.otp} variant="outline" full>
+            Sign in with a one-time code
+          </Button>
           <p className="text-center text-sm text-black/60">
             Already have an account?{" "}
             <Link

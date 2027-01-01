@@ -11,9 +11,9 @@ export default function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid h-dvh overflow-hidden lg:grid-cols-2">
+    <div className="grid h-dvh overflow-hidden lg:grid-cols-[minmax(340px,38%)_1fr]">
       <div className="relative hidden h-full lg:block">
-        <img
+        {/* <img
           src={DUMMY_HERO}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
@@ -26,6 +26,31 @@ export default function AuthShell({
           <p className="mt-3 text-white/70">
             Join guests and hosts across Abuja.
           </p>
+        </div> */}
+        <div
+          aria-hidden="true"
+          className="flex h-full w-full select-none items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#18181B_0%,#27272A_100%)]">
+          <svg viewBox="0 0 620 640" className="h-full w-full max-w-155">
+            {["stroke-white/10", "letter-trace stroke-white/20"].map((cls) => (
+              <text
+                key={cls}
+                textAnchor="middle"
+                fontSize="240"
+                fontWeight="800"
+                strokeWidth="1.3"
+                className={`fill-white/2 ${cls}`}>
+                <tspan x="310" y="190">
+                  Feel
+                </tspan>
+                <tspan x="310" y="380">
+                  At
+                </tspan>
+                <tspan x="310" y="570">
+                  Home
+                </tspan>
+              </text>
+            ))}
+          </svg>
         </div>
       </div>
 

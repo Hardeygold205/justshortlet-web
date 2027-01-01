@@ -3252,7 +3252,7 @@
       "format": "cjs"
     },
     ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/load-manifest.external.js": {
-      "bytes": 213423,
+      "bytes": 213425,
       "imports": [
         {
           "path": "path",
@@ -3771,7 +3771,7 @@
       "format": "cjs"
     },
     ".open-next/server-functions/default/.next/server/chunks/956.js": {
-      "bytes": 62895,
+      "bytes": 62902,
       "imports": [],
       "format": "cjs"
     },
@@ -3963,8 +3963,8 @@
       ],
       "format": "cjs"
     },
-    ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js": {
-      "bytes": 21122,
+    ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js": {
+      "bytes": 45278,
       "imports": [
         {
           "path": ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/shared/lib/router/utils/app-paths.js",
@@ -4105,8 +4105,8 @@
       ],
       "format": "cjs"
     },
-    ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js": {
-      "bytes": 45278,
+    ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js": {
+      "bytes": 21122,
       "imports": [
         {
           "path": ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/shared/lib/router/utils/app-paths.js",
@@ -4673,8 +4673,8 @@
       ],
       "format": "cjs"
     },
-    ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js": {
-      "bytes": 25813,
+    ".open-next/server-functions/default/.next/server/app/(auth)/signup/page.js": {
+      "bytes": 25981,
       "imports": [
         {
           "path": ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/shared/lib/router/utils/app-paths.js",
@@ -4744,8 +4744,8 @@
       ],
       "format": "cjs"
     },
-    ".open-next/server-functions/default/.next/server/app/(auth)/signup/page.js": {
-      "bytes": 25981,
+    ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js": {
+      "bytes": 25813,
       "imports": [
         {
           "path": ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/shared/lib/router/utils/app-paths.js",
@@ -5766,9 +5766,9 @@
           "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/become-a-host/page.js"
         },
         {
-          "path": ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js",
+          "path": ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js",
           "kind": "require-call",
-          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js"
+          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js"
         },
         {
           "path": ".open-next/server-functions/default/.next/server/app/(account)/notifications/page.js",
@@ -5776,9 +5776,9 @@
           "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/notifications/page.js"
         },
         {
-          "path": ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js",
+          "path": ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js",
           "kind": "require-call",
-          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js"
+          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js"
         },
         {
           "path": ".open-next/server-functions/default/.next/server/app/(auth)/forgot-password/page.js",
@@ -5816,14 +5816,14 @@
           "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(marketing)/faq/page.js"
         },
         {
-          "path": ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js",
-          "kind": "require-call",
-          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(auth)/signin/page.js"
-        },
-        {
           "path": ".open-next/server-functions/default/.next/server/app/(auth)/signup/page.js",
           "kind": "require-call",
           "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(auth)/signup/page.js"
+        },
+        {
+          "path": ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js",
+          "kind": "require-call",
+          "original": "/Users/user/Desktop/JustShortlets/Web/justshortlet-web/.open-next/server-functions/default/.next/server/app/(auth)/signin/page.js"
         },
         {
           "path": ".open-next/server-functions/default/.next/server/app/favicon.ico/route.js",
@@ -8220,7 +8220,7 @@
           "bytesInOutput": 682
         },
         ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/load-manifest.external.js": {
-          "bytesInOutput": 198749
+          "bytesInOutput": 198751
         },
         ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/server/app-render/action-async-storage-instance.js": {
           "bytesInOutput": 597
@@ -8307,7 +8307,7 @@
           "bytesInOutput": 72241
         },
         ".open-next/server-functions/default/.next/server/chunks/956.js": {
-          "bytesInOutput": 64043
+          "bytesInOutput": 64050
         },
         ".open-next/server-functions/default/.next/server/webpack-runtime.js": {
           "bytesInOutput": 2070
@@ -8318,14 +8318,14 @@
         ".open-next/server-functions/default/.next/server/app/(account)/become-a-host/page.js": {
           "bytesInOutput": 24164
         },
-        ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js": {
-          "bytesInOutput": 21446
+        ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js": {
+          "bytesInOutput": 46022
         },
         ".open-next/server-functions/default/.next/server/app/(account)/notifications/page.js": {
           "bytesInOutput": 24019
         },
-        ".open-next/server-functions/default/.next/server/app/(account)/host/listings/page.js": {
-          "bytesInOutput": 46022
+        ".open-next/server-functions/default/.next/server/app/(account)/host/bookings/page.js": {
+          "bytesInOutput": 21446
         },
         ".open-next/server-functions/default/.next/server/app/(auth)/forgot-password/page.js": {
           "bytesInOutput": 23205
@@ -8348,11 +8348,11 @@
         ".open-next/server-functions/default/.next/server/app/(marketing)/faq/page.js": {
           "bytesInOutput": 25456
         },
-        ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js": {
-          "bytesInOutput": 26140
-        },
         ".open-next/server-functions/default/.next/server/app/(auth)/signup/page.js": {
           "bytesInOutput": 26309
+        },
+        ".open-next/server-functions/default/.next/server/app/(auth)/signin/page.js": {
+          "bytesInOutput": 26140
         },
         ".open-next/server-functions/default/node_modules/.pnpm/next@15.5.29_@types+node@22.20.7_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js": {
           "bytesInOutput": 177089
@@ -8538,7 +8538,7 @@
           "bytesInOutput": 71939
         }
       },
-      "bytes": 4563880
+      "bytes": 4563889
     }
   }
 }
