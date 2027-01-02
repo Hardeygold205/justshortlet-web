@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layouts/PageHeader";
-import { Features, HostHowItWorks } from "@/components/sections";
+import { HostHowItWorks } from "@/components/sections";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Typography";
 import { usersApi } from "@/lib/api/services";

@@ -15,7 +15,7 @@ const sans = Plus_Jakarta_Sans({
 const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://justshortlet.com"),
+  metadataBase: new URL("https://www.justshortlet.com"),
 
   title: {
     default: `${SITE.name} · ${SITE.tagline}`,
@@ -23,6 +23,44 @@ export const metadata: Metadata = {
   },
   description:
     "Book verified, fully-furnished shortlet apartments in Abuja with transparent pricing.",
+
+  keywords: [
+    "JustShortlet",
+    "Just Shortlet",
+    "Shortlet",
+    "Apartment",
+    "Renting Apartment",
+    "Estate Management",
+    "Apartment Management",
+    "Nigeria Apartment",
+    "Abuja Apartment",
+  ],
+
+  authors: [
+    {
+      name: "JustShortlet",
+    },
+  ],
+
+  creator: "JustShortlet",
+
+  publisher: "JustShortlet",
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  alternates: {
+    canonical: "/",
+  },
 
   openGraph: {
     title: "Justshortlet",
@@ -34,12 +72,21 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/assets/home-justshortlet.png",
         width: 1200,
         height: 630,
         alt: "Justshortlet",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Noreta Farms",
+    description:
+      "Book verified, fully-furnished shortlet apartments in Abuja with transparent pricing.",
+
+    images: ["/assets/stay-justshortlet.png"],
   },
 };
 

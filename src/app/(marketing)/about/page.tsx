@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/layouts/PageHeader";
 import { Features } from "@/components/sections";
 import { Section, Text } from "@/components/ui/Typography";
-export const metadata: Metadata = { title: "About" };
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "About Us",
+  "JustShortlet makes renting in Abuja safe and transparent, with verified hosts, verified homes and fees shown upfront.",
+  "/about",
+  "/assets/about-justshortlet.png",
+);
+
 export default function About() {
   return (
     <>
